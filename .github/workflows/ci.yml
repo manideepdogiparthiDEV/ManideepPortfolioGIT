@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build EligibilityApi
+        run: dotnet build src/EligibilityApi/EligibilityApi.csproj --configuration Release
+
+      - name: Build AccessibleBenefitsPortal
+        run: dotnet build src/AccessibleBenefitsPortal/AccessibleBenefitsPortal.csproj --configuration Release
+
+      - name: Build EtlReportingPipeline
+        run: dotnet build src/EtlReportingPipeline/EtlReportingPipeline.csproj --configuration Release
+
+      - name: Build McpToolsServer
+        run: dotnet build src/McpToolsServer/McpToolsServer.csproj --configuration Release
+
+      - name: Run unit tests
+        run: dotnet test tests/EligibilityApi.Tests/EligibilityApi.Tests.csproj --configuration Release

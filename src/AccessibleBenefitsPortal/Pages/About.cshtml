@@ -1,0 +1,21 @@
+@page
+@{
+    ViewData["Title"] = "About this sample";
+}
+
+<h1>About this sample</h1>
+<p>This Razor Pages app demonstrates WCAG 2.1 AA / Section 508 patterns for a
+   government benefits form:</p>
+<ul>
+    <li>Skip link to main content and header/nav/main/footer landmarks.</li>
+    <li>One <code>h1</code> per page and a logical heading order.</li>
+    <li>Every control has a visible, programmatically associated label;
+        hints and errors are linked with <code>aria-describedby</code>.</li>
+    <li>Server-side validation with an accessible error summary
+        (<code>role="alert"</code>, focus moved to it, links to each field).</li>
+    <li>Visible keyboard focus, full keyboard operability, and text/background
+        contrast of at least 4.5:1.</li>
+    <li>Works without JavaScript; the only script is a focus enhancement.</li>
+</ul>
+<p>See <code>docs/accessibility-testing.md</code> in the repository for the
+   JAWS and axe testing checklist used for pages like this.</p>

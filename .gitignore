@@ -1,0 +1,21 @@
+# .NET build output
+bin/
+obj/
+out/
+TestResults/
+*.user
+*.suo
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# ETL run output (regenerated)
+src/EtlReportingPipeline/reports/*.json
+src/EtlReportingPipeline/reports/*.csv
+!src/EtlReportingPipeline/reports/.gitkeep
+
+# Misc
+.DS_Store
+*.log

@@ -1,0 +1,36 @@
+@* Shared layout: skip link + landmarks (WCAG 2.1 AA 1.3.1, 2.4.1, 2.4.6).
+   Exactly one <h1> per page is rendered by the page itself. *@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Accessible Benefits Portal (sample)</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <p class="site-name">Accessible Benefits Portal <span class="sample-tag">(portfolio sample)</span></p>
+        <nav aria-label="Primary">
+            <ul>
+                <li><a asp-page="/Index">Apply for benefits</a></li>
+                <li><a asp-page="/About">About this sample</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <p>Portfolio sample with fictional data. Built to WCAG 2.1 AA / Section 508
+           patterns; see <code>docs/accessibility-testing.md</code> for the
+           JAWS and axe testing checklist.</p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

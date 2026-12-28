@@ -1,0 +1,58 @@
+# Azure DevOps equivalent of .github/workflows/ci.yml
+# Restore -> build all projects -> run tests -> publish artifacts.
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  buildConfiguration: Release
+
+steps:
+  - task: UseDotNet@2
+    displayName: Use .NET 8 SDK
+    inputs:
+      packageType: sdk
+      version: 8.0.x
+
+  - script: dotnet build src/EligibilityApi/EligibilityApi.csproj --configuration $(buildConfiguration)
+    displayName: Build EligibilityApi
+
+  - script: dotnet build src/AccessibleBenefitsPortal/AccessibleBenefitsPortal.csproj --configuration $(buildConfiguration)
+    displayName: Build AccessibleBenefitsPortal
+
+  - script: dotnet build src/EtlReportingPipeline/EtlReportingPipeline.csproj --configuration $(buildConfiguration)
+    displayName: Build EtlReportingPipeline
+
+  - script: dotnet build src/McpToolsServer/McpToolsServer.csproj --configuration $(buildConfiguration)
+    displayName: Build McpToolsServer
+
+  - task: DotNetCoreCLI@2
+    displayName: Run unit tests
+    inputs:
+      command: test
+      projects: tests/EligibilityApi.Tests/EligibilityApi.Tests.csproj
+      arguments: --configuration $(buildConfiguration)
+
+  - task: DotNetCoreCLI@2
+    displayName: Publish EligibilityApi
+    inputs:
+      command: publish
+      publishWebProjects: false
+      projects: src/EligibilityApi/EligibilityApi.csproj
+      arguments: --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)/EligibilityApi
+      zipAfterPublish: true
+
+  - task: PublishBuildArtifacts@1
+    displayName: Publish artifacts
+    inputs:
+      PathtoPublish: $(Build.ArtifactStagingDirectory)
+      ArtifactName: drop

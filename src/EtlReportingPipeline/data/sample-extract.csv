@@ -1,0 +1,15 @@
+CaseNumber,ApplicantName,ProgramCode,HouseholdSize,MonthlyIncome,StatusRaw,SubmittedDate
+CASE-2001,Sample Applicant A,SNAP,4,2100.00,A,2026-11-02
+CASE-2002,Sample Applicant B,Medicaid,2,3400.00,DENIED,2026-11-03
+CASE-2003,Sample Applicant C,CHIP,5,3900.00,R,2026-11-05
+CASE-2004,Sample Applicant D,TANF,3,1100.00,P,2026-11-06
+CASE-2005,Sample Applicant E,SNAP,1,950.50,APPROVED,2026-11-08
+CASE-2005,Sample Applicant E,SNAP,1,975.00,A,2026-11-09
+CASE-2006,Sample Applicant F,Medicaid,3,1800.00,PENDING,2026-11-10
+CASE-2007,Sample Applicant G,SNAP,6,2600.00,UNDER REVIEW,2026-11-11
+CASE-2008,Sample Applicant H,CHIP,4,4200.00,D,2026-11-12
+CASE-2009,Sample Applicant I,TANF,2,800.00,APP,2026-11-13
+CASE-2010,Sample Applicant J,UNKNOWN,2,1000.00,A,2026-11-14
+CASE-2011,Sample Applicant K,SNAP,0,-50.00,A,2026-11-15
+,Sample Applicant L,SNAP,2,1200.00,X,15/11/2026
+CASE-2012,Sample Applicant M,Medicaid,4,2300.75,A,2026-11-16
